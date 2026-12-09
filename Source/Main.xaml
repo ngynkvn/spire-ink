@@ -1,0 +1,131 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Spire Ink 2" Width="900" Height="640" MinWidth="660" MinHeight="485" WindowStartupLocation="CenterScreen" Background="#121619" Foreground="#F3F5EF" FontFamily="Segoe UI" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#ECF1EC"/><Setter Property="Background" Value="#293135"/>
+   <Setter Property="Padding" Value="14,8"/><Setter Property="Height" Value="39"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="bg" CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Opacity" Value=".80"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Opacity" Value=".6"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bg" Property="Opacity" Value=".44"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+    <Setter Property="Foreground" Value="#AFBCBF"/><Setter Property="FontSize" Value="13.5"/><Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Height" Value="34"/>
+    <Setter Property="Template">
+     <Setter.Value>
+      <ControlTemplate TargetType="RadioButton">
+       <Border x:Name="bg" CornerRadius="5" Background="Transparent">
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       </Border>
+       <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="#303A40"/></Trigger>
+        <Trigger Property="IsChecked" Value="True"><Setter TargetName="bg" Property="Background" Value="#394649"/><Setter Property="Foreground" Value="#A6F5DB"/></Trigger>
+       </ControlTemplate.Triggers>
+      </ControlTemplate>
+     </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="eyebrow" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="Consolas"/><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="#A3B1B4"/>
+  </Style>
+  <Style x:Key="bar" TargetType="Border">
+    <Setter Property="Background" Value="#1D2428"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="4"/>
+  </Style>
+  <Style x:Key="key" TargetType="Border">
+    <Setter Property="CornerRadius" Value="5"/><Setter Property="Background" Value="#303A3E"/><Setter Property="Padding" Value="9,4"/><Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform">
+ <Grid Width="876" Height="594">
+  <Grid Margin="26,0">
+   <Grid.RowDefinitions><RowDefinition Height="78"/><RowDefinition Height="418"/><RowDefinition Height="98"/></Grid.RowDefinitions>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Border Background="#A6F5DB" CornerRadius="10" Width="40" Height="40">
+     <Path Data="M7,31 L13,15 L27,8 32,13 25,27 Z M8,30 L19,20 M24,10 L30,16" Stroke="#182025" StrokeThickness="2.2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Border>
+    <TextBlock Margin="13,0,0,1" Text="Spire Ink 2" FontWeight="Bold" FontSize="26" VerticalAlignment="Center"/>
+    <Border Width="1" Height="19" Background="#424C4F" Margin="18,0"/>
+    <TextBlock Text="Slay the Spire 2" Foreground="#ADBCBD" FontSize="15" VerticalAlignment="Center"/>
+   </StackPanel>
+   <Button x:Name="Practice" HorizontalAlignment="Right" Content="Open practice pad" Background="#A6F5DB" Foreground="#13251F" Padding="18,8"/>
+   <Grid Grid.Row="1">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="474"/><ColumnDefinition Width="26"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border CornerRadius="14" Background="#F5F0DE">
+     <Grid>
+      <Border x:Name="Paper" Margin="13,42,13,51"/>
+      <TextBlock Text="INK PREVIEW" FontFamily="Consolas" FontWeight="Bold" Foreground="#55645E" FontSize="13" Margin="20,16" VerticalAlignment="Top"/>
+      <TextBlock x:Name="Dimensions" FontFamily="Consolas" Foreground="#55645E" FontSize="13" HorizontalAlignment="Right" Margin="20,16" VerticalAlignment="Top"/>
+      <TextBlock x:Name="Stats" FontFamily="Consolas" FontSize="14" Foreground="#344C46" VerticalAlignment="Bottom" Margin="20,18"/>
+      <Button x:Name="Save" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,119,11" Padding="13,4" Height="32" Background="#DBE2D3" Foreground="#24453B" Content="Save PNG"/>
+      <Button x:Name="Replay" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,13,11" Padding="13,4" Height="32" Background="#DBE2D3" Foreground="#24453B" Content="▷   Replay"/>
+     </Grid>
+    </Border>
+    <StackPanel Grid.Column="2">
+     <TextBlock Style="{StaticResource eyebrow}" Text="ARTWORK"/>
+     <TextBlock Name="FileName" Margin="0,3,0,10" FontSize="22" FontWeight="SemiBold" TextTrimming="CharacterEllipsis">Orbit</TextBlock>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Button x:Name="Load" Content="Open…" ToolTip="Open a PNG, JPEG, BMP or WebP file (Ctrl+O)"/>
+      <Button Grid.Column="2" x:Name="Paste" Content="Paste" ToolTip="Paste from the clipboard (Ctrl+V)"/>
+      <Button Grid.Column="4" x:Name="Reset" Content="Example" ToolTip="Trace a generated test pattern"/>
+     </Grid>
+     <Grid Height="78" Margin="0,11,0,0">
+      <StackPanel x:Name="Options">
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Button x:Name="Mode" Height="33" Padding="4" ToolTip="Cycle Illustration, Ink, and Edges"/>
+        <Button x:Name="Detail" Grid.Column="2" Height="33" Padding="4" ToolTip="Cycle through low, medium and high detail"/>
+       </Grid>
+       <TextBlock x:Name="Hint" Foreground="#A9B6B8" Margin="1,7,0,0" FontSize="13" TextWrapping="Wrap"/>
+      </StackPanel>
+     </Grid>
+     <Grid Margin="0,4,0,9">
+      <TextBlock Style="{StaticResource eyebrow}" VerticalAlignment="Center" Text="LONGEST SIDE"/>
+      <TextBlock x:Name="SizeReadout" HorizontalAlignment="Right" FontSize="16" FontWeight="SemiBold" Foreground="#A6F5DB"/>
+     </Grid>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition/><ColumnDefinition Width="36"/></Grid.ColumnDefinitions>
+      <Button x:Name="Minus" Height="34" Padding="0" FontSize="18" Content="−"/>
+      <Slider x:Name="Size" Grid.Column="1" VerticalAlignment="Center" Margin="12,0" Minimum="140" Maximum="840" Value="480" IsSnapToTickEnabled="True" TickFrequency="10" SmallChange="10" LargeChange="40" IsMoveToPointEnabled="True" Foreground="#A6F5DB"/>
+      <Button x:Name="Plus" Grid.Column="2" Height="34" Padding="0" FontSize="18" Content="+"/>
+     </Grid>
+     <TextBlock Style="{StaticResource eyebrow}" Margin="0,20,0,9" Text="DRAW SPEED"/>
+     <Border Style="{StaticResource bar}">
+      <UniformGrid Rows="1">
+       <RadioButton x:Name="Slow" Content="Careful"/>
+       <RadioButton x:Name="Normal" Content="Balanced" IsChecked="True"/>
+       <RadioButton x:Name="Fast" Content="Fast"/>
+      </UniformGrid>
+     </Border>
+     <TextBlock Margin="0,15,0,0" TextWrapping="Wrap" Foreground="#B2BFC0" FontSize="14" LineHeight="21">Open the map and leave the quill off.&#x0a;Aim at empty space, away from buttons.</TextBlock>
+    </StackPanel>
+   </Grid>
+   <Border Grid.Row="2" Margin="0,19,0,17" CornerRadius="10" Background="#1D2428">
+    <Grid Margin="16,0">
+     <StackPanel Orientation="Horizontal">
+      <Border Style="{StaticResource key}"><TextBlock Text="F7" FontFamily="Consolas" FontSize="15" Foreground="#A6F5DB"/></Border>
+      <TextBlock Text="Preview" FontSize="14" Margin="9,0,23,0" VerticalAlignment="Center"/>
+      <Border Style="{StaticResource key}"><TextBlock Text="F8" FontFamily="Consolas" FontSize="15" Foreground="#A6F5DB"/></Border>
+      <TextBlock Text="Draw" FontSize="14" Margin="9,0,23,0" VerticalAlignment="Center"/>
+      <Border Style="{StaticResource key}"><TextBlock Text="F9" FontFamily="Consolas" FontSize="15" Foreground="#FFB89F"/></Border>
+      <TextBlock Text="Stop" FontSize="14" Margin="9,0,10,0" VerticalAlignment="Center"/>
+     </StackPanel>
+     <TextBlock Name="Status" Text="Ready  •  Try the practice pad first" Foreground="#B7C7C7" FontSize="13.5" VerticalAlignment="Center" HorizontalAlignment="Right" MaxWidth="424" TextTrimming="CharacterEllipsis"/>
+    </Grid>
+   </Border>
+  </Grid>
+ </Grid>
+ </Viewbox>
+</Window>
