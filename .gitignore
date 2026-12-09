@@ -1,0 +1,10 @@
+# Local builds, verification output, and IDE state
+*.exe
+*.pdb
+*.zip
+.vs/
+.idea/
+[Bb]in/
+[Oo]bj/
+verify/
+Thumbs.db
