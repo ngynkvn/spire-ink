@@ -28,10 +28,10 @@ namespace SpireInk {
                     }catch{return 1;}
                 }
                 var main=new App();
-                if(args.Length>=2 && args[0]=="--verify") { Tests.Run(main,args[1]);return 0; }
+                if(args.Length>=2 && args[0]=="--verify") { Tests.Run(main,args[1],new ArraySegment<string>(args,2,args.Length-2));return 0; }
                 bool fresh;
                 using(var single=new Mutex(true,@"Local\SpireInk.MapPen.1",out fresh)) {
-                    if(!fresh){MessageBox.Show("Close the running copy of Spire Ink before launching v2.","Spire Ink");return 0;}
+                    if(!fresh){MessageBox.Show("Close the running copy of Spire Ink before launching v2.1.","Spire Ink");return 0;}
                     main.Enable();
                     if(args.Length==1 && File.Exists(args[0])) main.Import(args[0]);
                     app.Run(main.Win);
@@ -71,6 +71,9 @@ namespace SpireInk {
             size=Find<Slider>("Size");
             size.ValueChanged+=delegate{Build();};
             foreach(var s in new[]{"Slow","Normal","Fast"}) Find<RadioButton>(s).Checked+=delegate{Build();};
+            var order=Find<CheckBox>("HumanOrder");
+            order.Checked+=delegate{Build();};
+            order.Unchecked+=delegate{Build();};
             Bind("Minus",delegate{size.Value-=20;});
             Bind("Plus",delegate{size.Value+=20;});
             Bind("Load",Open);Bind("Paste",Paste);
@@ -177,7 +180,8 @@ namespace SpireInk {
             int speed=Find<RadioButton>("Slow").IsChecked==true?0:Find<RadioButton>("Fast").IsChecked==true?2:1;
             int px=(int)size.Value;
             Text("SizeReadout").Text=px+" px";
-            Job=art==null?null:new Plan(art,px,speed);
+            bool human=Find<CheckBox>("HumanOrder").IsChecked==true;
+            Job=art==null?null:new Plan(art,px,speed,human);
             if(Job!=null&&Job.Lines.Count==0)Job=null;
             Sheet.Job=Job;Sheet.InvalidateVisual();
             Text("Dimensions").Text=Job==null?"":Job.W+" × "+Job.H+" px";
@@ -185,7 +189,7 @@ namespace SpireInk {
             Find<Button>("Replay").IsEnabled=Job!=null;
             Find<Button>("Save").IsEnabled=Job!=null;
             Find<Button>("Practice").IsEnabled=Job!=null;
-            SetStatus(Job==null?"Change the trace settings or load another image.":"Ready  •  Try the practice pad first");
+            SetStatus(Job==null?"Change the trace settings or load another image.":human?"Human order on  •  Replay to check the sequence":"Ready  •  Try the practice pad first");
         }
         void Hide(){
             aiming=IntPtr.Zero;

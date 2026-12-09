@@ -26,7 +26,7 @@ namespace SpireInk {
     sealed class Plan {
         public readonly List<Point[]> Lines = new List<Point[]>();
         public int W,H,Tick,Hold,Duration,Count;
-        public Plan(Artwork img, int size, int speed) {
+        public Plan(Artwork img, int size, int speed, bool humanOrder=false) {
             double scale=size/Math.Max(1,Math.Max(img.Box.Width,img.Box.Height));
             W=(int)Math.Ceiling(img.Box.Width*scale);
             H=(int)Math.Ceiling(img.Box.Height*scale);
@@ -54,6 +54,7 @@ namespace SpireInk {
                 Duration+=4*Hold+Tick*(line.Count-1);
                 Lines.Add(line.ToArray());
             }
+            if(humanOrder)StrokeOrder.Arrange(Lines,W,H);
         }
 
         public void Paint(DrawingContext dc,Pen pen,int ms) {

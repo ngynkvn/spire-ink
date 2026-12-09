@@ -23,6 +23,12 @@ The build script uses the .NET Framework C# compiler. There are no packages to r
 
 Switching windows or moving the pointer off course cancels playback. Completed marks stay on the map. A low frame rate can merge or skip samples. Try Careful speed if the actual drawing has fewer details than the preview. The game determines line width, color and co-op visibility.
 
+## Human stroke order (experimental)
+
+Turn on **Human stroke order** below Draw speed and press **Replay** to compare the sequence. The switch is off by default. It affects the practice pad and live playback.
+
+The planner starts with a large contour, then favors nearby strokes that continue the current direction. It can reverse open paths and move the starting vertex of closed loops. Each stroke still gets its own pen lift. The planner preserves drawn segments, sample count and scheduled duration. It uses geometry alone, so it can still switch between unrelated features that happen to be close together.
+
 ## Tracing
 
 | Mode | Best for | Method |
@@ -54,4 +60,10 @@ Start-Process .\SpireInk.exe -ArgumentList '--verify verify' -Wait
 Get-Content .\verify\results.txt
 ```
 
-The checks exercise all mode/detail combinations, plan bounds, timing, cancellation, simulated input failures and practice-pad rendering. They never send live mouse input and do not exercise the game or multiplayer synchronization.
+The checks exercise all mode/detail combinations, plan bounds, stroke ordering, timing, cancellation, simulated input failures and practice-pad rendering. They never send live mouse input and do not exercise the game or multiplayer synchronization.
+
+Append image paths to the verification arguments to compare pen-up travel on your own images. The report checks that both orders retain the same segments and timing at 480 px, Illustration mode and Medium detail.
+
+```powershell
+Start-Process .\SpireInk.exe -ArgumentList '--verify verify input.jpg "second input.png"' -Wait
+```
